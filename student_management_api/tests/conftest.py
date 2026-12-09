@@ -12,6 +12,13 @@ from app.database import Base, get_db
 from app.main import create_app
 
 
+@pytest.fixture(autouse=True)
+def isolate_gemini_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ensure tests never use a real GEMINI_API_KEY from .env or the host shell."""
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+
 @pytest.fixture
 def client(tmp_path: Path) -> Generator[TestClient, None, None]:
     """Create a fresh API client and database for each test."""

@@ -7,6 +7,8 @@ requires-python = ">=3.11"
 dependencies = [
     "email-validator>=2.2.0",
     "fastapi>=0.115.0",
+    "google-genai>=3.8.0",
+    "python-dotenv>=1.2.4",
     "sqlalchemy>=2.0.0",
     "uvicorn[standard]>=0.30.0",
 ]

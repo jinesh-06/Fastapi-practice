@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Assistant Chat</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="chat-header">
+        <div class="header-title-group">
+          <h1>Student Assistant</h1>
+          <p class="header-subtitle">
+            Ask about Python, FastAPI, SQLite, or the Student Management API
+          </p>
+        </div>
+        <div class="header-actions">
+          <span id="session-badge" class="session-badge" title="Active browser session ID">
+            Session: ...
+          </span>
+          <button id="new-session-btn" type="button" class="secondary-btn">
+            New Chat
+          </button>
+          <a href="/docs" class="docs-link" target="_blank" rel="noopener noreferrer">
+            API Docs
+          </a>
+        </div>
+      </header>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <main id="chat-messages" class="chat-messages" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <h2>Ready to help</h2>
+          <p>
+            Start a conversation below. The assistant keeps the latest 10 messages of
+            this session in SQLite memory and streams responses live.
+          </p>
+          <div class="starter-prompts">
+            <button type="button" class="starter-btn" data-prompt="What is Python inheritance?">
+              What is Python inheritance?
+            </button>
+            <button type="button" class="starter-btn" data-prompt="How do I create a student using this API?">
+              How do I create a student using this API?
+            </button>
+            <button type="button" class="starter-btn" data-prompt="Explain how FastAPI and Pydantic work together.">
+              Explain how FastAPI and Pydantic work together.
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <div id="loading-indicator" class="loading-indicator" hidden>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="loading-text">Waiting for response...</span>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar" novalidate>
+        <label for="message-input" class="sr-only">Message</label>
+        <textarea
+          id="message-input"
+          name="message"
+          rows="1"
+          maxlength="10000"
+          placeholder="Ask a question about Python, FastAPI, or students..."
+          required
+        ></textarea>
+        <button id="send-button" type="submit" class="send-button">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
